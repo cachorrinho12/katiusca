@@ -1,7 +1,20 @@
 import React from "react";
 import {StyleSheet, Text, View, FlatList, TouchableOpacity, SafeAreaView } from "react-native";
+import {NavigationContainer} from'@react-navigation/native';
+import {createStackavigator} from'@react-navigation/stack';
 
-const data=[
+//---TELA DE CONFIGURAÇÕES(A NOVA PÁGINA)---
+function SettingScreen() {
+  return (
+ <View style=(style=(styles.centerContainer)>
+ <Text style=(styles.header)>Página de configurações</Text>
+ <Text>Aqui você pode ajustar as preferências do app </Text>
+</View>
+);
+)
+//---TELA PRINCIPAL (O MENU)---
+function Homescreen({ navigation}) {
+const DATA = [
 {id: '1', title : 'configurações'},
 {id: '2', title: 'perfil'},
 {id: '3', title: 'mensagem'},
@@ -10,21 +23,41 @@ const data=[
 ];
 export default function App (){
 const renderItem = ({item}) => (
-<TouchableOpacity style={styles.button} onPress ={() => alert (`você clicou em ${item.title}`)}>
+<TouchableOpacity style={styles.button} onPress ={() => const renderItem =({item}) =>(
+<TouchableOpacity
+style=(styles.button}
+  onPress=(O => {
+  if (item.id==='1') (
+    // se for o ID 1, navega para a página de Configurações
+    navigation.navigate('Settings');
+    {else {
+      alert('Você clicou em:${item.title}');
+    }
+    }}
+   >
 <Text style={styles.buttonText}> {item.title}</Text>
 </TouchableOpacity>
 );
 
 return(
 <SafeAreaView style={styles.container}>
-<Text style={styles.header}>
-Menu Principal
-</Text>
-<FlatList data={data} renderItem={renderItem} keyExtraction={item => item.id} contentContainerStyles={styles.listPadding}/>
+<Text style={styles.header}> Menu Principal</Text>
+<FlatL.ist
+  data={DATA}
+  renderItem={renderItem}
+    keyExtractor={item => item.id}
+      contentContainerStyles={styles.listPadding}
+      />
 </SafeAreaView>
 );
 }
+//---CONFIGURAÇÃO DO NAVEGADOR---
+  const Stack = createStrackNavigator();
 
+  export default function App() {
+    return(
+    <NavigationContainer>
+    <SStack.Navigator initialR
 const styles = StyleSheet.create({
 container:{
 flex: 1,
